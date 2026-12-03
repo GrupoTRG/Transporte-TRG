@@ -1,0 +1,62 @@
+[
+  {
+    "route": "/",
+    "name": "Home",
+    "title": "Transportes TRG - Transporte, almacenaje y logística con alto compromiso y calidad."
+  },
+  {
+    "route": "/nosotros",
+    "name": "Nosotros",
+    "title": "Nosotros - Transportes TRG"
+  },
+  {
+    "route": "/servicios/transporte-de-contenedores",
+    "name": "TransporteContenedores",
+    "title": "Transporte de contenedores - TRG"
+  },
+  {
+    "route": "/servicios/transporte-de-contenedores-refrigerados.",
+    "name": "TransporteRefrigerados",
+    "title": "Transporte de contenedores refrigerados. - TRG"
+  },
+  {
+    "route": "/servicios/almacenaje-de-carga-general",
+    "name": "AlmacenajeCarga",
+    "title": "Almacenaje de carga general - TRG"
+  },
+  {
+    "route": "/servicios/almacenaje-y-conexi%C3%B3n-de-contenedores",
+    "name": "ConexionContenedores",
+    "title": "Almacenaje y conexión de contenedores - TRG"
+  },
+  {
+    "route": "/servicios/consolidado-y-desconsolidado-de-contenedores",
+    "name": "ConsolidadoContenedores",
+    "title": "Consolidado y desconsolidado de contenedores - TRG"
+  },
+  {
+    "route": "/clientes-y-testimonios",
+    "name": "ClientesTestimonios",
+    "title": "Lo que dicen de nosotros - Transportes TRG"
+  },
+  {
+    "route": "/terminal/terminal-valparaiso",
+    "name": "TerminalValparaiso",
+    "title": "TRG"
+  },
+  {
+    "route": "/terminal/terminal-san-antonio",
+    "name": "TerminalSanAntonio",
+    "title": "TRG"
+  },
+  {
+    "route": "/trabaja-con-nosotros",
+    "name": "TrabajaNosotros",
+    "title": "TRG"
+  },
+  {
+    "route": "/contacto",
+    "name": "Contacto",
+    "title": "TRG"
+  }
+]
