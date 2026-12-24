@@ -1,104 +1,64 @@
 import { useEffect, useRef, useState } from "react";
-import { getDocument, GlobalWorkerOptions } from "pdfjs-dist";
-import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
-
-GlobalWorkerOptions.workerSrc = workerUrl;
 
 export default function CertificatePreview({ certificate }) {
   const canvas = useRef(null);
-  const viewport = useRef(null);
-  const [pdf, setPdf] = useState(null);
   const [zoom, setZoom] = useState(1);
-  const [width, setWidth] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [status, setStatus] = useState("loading");
 
   useEffect(() => {
     let active = true;
-    const task = getDocument({ url: certificate.pdf, isEvalSupported: false });
-    task.promise
-      .then((document) => {
-        if (active) setPdf(document);
-      })
-      .catch(() => {
-        if (active) {
-          setError(
-            "No pudimos cargar la vista previa. Puedes abrir el PDF original en otra pestaña.",
-          );
-          setLoading(false);
-        }
-      });
-    return () => {
-      active = false;
-      void task.destroy();
-    };
-  }, [certificate.pdf]);
+    let observer;
 
-  useEffect(() => {
-    const observer = new ResizeObserver((entries) =>
-      setWidth(Math.floor(entries[0].contentRect.width)),
-    );
-    observer.observe(viewport.current);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!pdf || !width) return;
-    let active = true;
-    let renderTask;
-    setLoading(true);
-    setError("");
     async function render() {
-      try {
-        const page = await pdf.getPage(1);
-        if (!active) return;
-        const original = page.getViewport({ scale: 1 });
-        const scale =
-          (Math.min(Math.max(width - 40, 200), 820) / original.width) * zoom;
-        const pageViewport = page.getViewport({ scale });
-        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-        const element = canvas.current;
-        element.width = Math.ceil(pageViewport.width * pixelRatio);
-        element.height = Math.ceil(pageViewport.height * pixelRatio);
-        element.style.width = `${pageViewport.width}px`;
-        element.style.height = `${pageViewport.height}px`;
-        renderTask = page.render({
-          canvasContext: element.getContext("2d"),
-          viewport: pageViewport,
-          transform: [pixelRatio, 0, 0, pixelRatio, 0, 0],
-        });
-        await renderTask.promise;
-        if (active) setLoading(false);
-      } catch (error) {
-        if (active && error.name !== "RenderingCancelledException") {
-          setError(
-            "No pudimos mostrar el documento. Puedes abrir el PDF original en otra pestaña.",
-          );
-          setLoading(false);
-        }
-      }
+      const { default: source } = await certificate.loadPreview();
+      if (!active) return;
+      const image = new Image();
+      image.src = source;
+      await image.decode();
+      if (!active) return;
+
+      const element = canvas.current;
+      let lastWidth = 0;
+      observer = new ResizeObserver(([entry]) => {
+        const width = Math.round(
+          entry.contentRect.width * window.devicePixelRatio,
+        );
+        if (!width || width === lastWidth) return;
+        lastWidth = width;
+        element.width = width;
+        element.height = Math.round(
+          (width * image.naturalHeight) / image.naturalWidth,
+        );
+        const context = element.getContext("2d");
+        context.imageSmoothingQuality = "high";
+        context.drawImage(image, 0, 0, width, element.height);
+      });
+      observer.observe(element);
+      setStatus("ready");
     }
-    void render();
+
+    render().catch(() => {
+      if (active) setStatus("error");
+    });
     return () => {
       active = false;
-      renderTask?.cancel();
+      observer?.disconnect();
     };
-  }, [pdf, width, zoom]);
+  }, [certificate]);
 
   return (
     <>
-      <div className="certificate-toolbar" aria-label="Controles del documento">
-        <span>
-          PDF{" "}
-          <span className="certificate-page-count">
-            · Página 1 de {pdf?.numPages || 1}
-          </span>
-        </span>
+      <div
+        className="certificate-toolbar"
+        role="group"
+        aria-label="Controles del documento"
+      >
+        <span>Página 1 de 1</span>
         <div className="certificate-zoom">
           <button
             type="button"
             aria-label="Reducir zoom"
-            disabled={zoom <= 0.75 || !pdf}
+            disabled={zoom <= 0.75 || status !== "ready"}
             onClick={() => setZoom((value) => Math.max(0.75, value - 0.25))}
           >
             −
@@ -109,41 +69,37 @@ export default function CertificatePreview({ certificate }) {
           <button
             type="button"
             aria-label="Aumentar zoom"
-            disabled={zoom >= 2 || !pdf}
+            disabled={zoom >= 2 || status !== "ready"}
             onClick={() => setZoom((value) => Math.min(2, value + 0.25))}
           >
             +
           </button>
         </div>
-        <a href={certificate.pdf} target="_blank" rel="noopener noreferrer">
-          Abrir PDF
-        </a>
       </div>
       <div
-        ref={viewport}
         className="certificate-preview"
         tabIndex="0"
         aria-label={`Vista del certificado ${certificate.standard}`}
-        aria-busy={loading}
+        aria-busy={status === "loading"}
       >
-        {loading && (
+        {status === "loading" && (
           <p className="certificate-loading" role="status">
             Cargando certificado…
           </p>
         )}
-        {error && (
+        {status === "error" && (
           <p className="certificate-error" role="alert">
-            {error}
+            No pudimos mostrar el certificado. Cierra el visor y vuelve a
+            intentarlo.
           </p>
         )}
-        <div
-          className="certificate-paper"
-          style={{ visibility: loading || error ? "hidden" : "visible" }}
-        >
+        <div className="certificate-paper" hidden={status !== "ready"}>
           <canvas
             ref={canvas}
+            style={{ "--zoom": zoom }}
+            onContextMenu={(event) => event.preventDefault()}
             role="img"
-            aria-label={`Certificado SGS ${certificate.standard}, ${certificate.number}, de Transportadora TRG Limitada. Puedes consultar el documento original en «Abrir PDF».`}
+            aria-label={`Certificado SGS ${certificate.standard}, ${certificate.number}, de Transportadora TRG Limitada.`}
           />
         </div>
       </div>

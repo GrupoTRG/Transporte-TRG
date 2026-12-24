@@ -60,13 +60,13 @@ Compilación de producción y comprobación visual de portada en escritorio y m�
 
 ## Certificaciones SGS
 
-La sección `/nosotros#certificaciones` muestra los tres logos oficiales y el pendón entregado, optimizado en WebP. Cada certificado abre un diálogo con PDF.js, controles de zoom y un enlace para abrir el PDF original en otra pestaña. El visor se carga al abrir el documento y funciona sin depender de Drive ni de servicios externos.
+La sección `/nosotros#certificaciones` muestra los tres logos oficiales y el pendón entregado, optimizado en WebP. Al abrir el diálogo se carga la vista del certificado en un canvas con controles de zoom. El sitio no sirve los PDF originales.
 
 - ISO 9001:2015 — CL26/00000142.
 - ISO 14001:2015 — CL26/00000170.
 - ISO 45001:2018 — CL26/00000174.
 
-Los PDF originales están en `public/certificaciones/`. Los contenidos se configuran en `src/data/certifications.js`. Los componentes son `Certifications`, `CertificateModal` y `CertificatePreview`; sus estilos están en `src/components/certifications.css`. El modal admite Escape, cierre con botón, navegación por teclado y retorno del foco al botón que lo abrió.
+Las vistas de una página están en `src/assets/certificaciones/`. Al renovar un certificado, genera su vista en JPG y mantén el PDF original fuera de `public/` y del repositorio. Los contenidos se configuran en `src/data/certifications.js`. Los componentes son `Certifications`, `CertificateModal` y `CertificatePreview`; sus estilos están en `src/components/certifications.css`. El modal admite Escape, cierre con botón, navegación por teclado y retorno del foco al botón que lo abrió.
 
 Fuente: carpeta de certificaciones compartida por el usuario: https://drive.google.com/drive/folders/1fEqsou5dkC3pdzCYv4Ix1B9k2Ic4o1XG
 

@@ -8,7 +8,8 @@ export const certifications = [
     description:
       "Un sistema de gestión orientado a la calidad de nuestros servicios.",
     logo: `${base}/sgs-iso-9001.svg`,
-    pdf: `${base}/certificado-iso-9001-2015.pdf`,
+    loadPreview: () =>
+      import("../assets/certificaciones/iso-9001-2015.jpg?inline"),
     number: "CL26/00000142",
   },
   {
@@ -18,7 +19,8 @@ export const certifications = [
     description:
       "Nuestro compromiso con una operación responsable con el medioambiente.",
     logo: `${base}/sgs-iso-14001.svg`,
-    pdf: `${base}/certificado-iso-14001-2015.pdf`,
+    loadPreview: () =>
+      import("../assets/certificaciones/iso-14001-2015.jpg?inline"),
     number: "CL26/00000170",
   },
   {
@@ -28,7 +30,8 @@ export const certifications = [
     description:
       "La seguridad y la salud de las personas como parte de nuestra gestión.",
     logo: `${base}/sgs-iso-45001.svg`,
-    pdf: `${base}/certificado-iso-45001-2018.pdf`,
+    loadPreview: () =>
+      import("../assets/certificaciones/iso-45001-2018.jpg?inline"),
     number: "CL26/00000174",
   },
 ];

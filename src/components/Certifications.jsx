@@ -1,9 +1,8 @@
-import { lazy, Suspense, useCallback, useState } from "react";
+import { useCallback, useState } from "react";
 import { certifications } from "../data/certifications";
 import CertificateModal from "./CertificateModal";
+import CertificatePreview from "./CertificatePreview";
 import "./certifications.css";
-
-const CertificatePreview = lazy(() => import("./CertificatePreview"));
 
 export default function Certifications() {
   const [selected, setSelected] = useState(null);
@@ -83,15 +82,7 @@ export default function Certifications() {
       </div>
       {selected && (
         <CertificateModal certificate={selected} onClose={close}>
-          <Suspense
-            fallback={
-              <p className="certificate-loading" role="status">
-                Cargando visor del certificado…
-              </p>
-            }
-          >
-            <CertificatePreview key={selected.id} certificate={selected} />
-          </Suspense>
+          <CertificatePreview key={selected.id} certificate={selected} />
         </CertificateModal>
       )}
     </section>
