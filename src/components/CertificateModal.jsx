@@ -65,30 +65,6 @@ export default function CertificateModal({ certificate, onClose, children }) {
           </button>
         </header>
         {children}
-        <footer className="certificate-modal-footer">
-          <p>Documento original en PDF</p>
-          <a
-            className="certificate-download"
-            href={certificate.pdf}
-            download={`TRG-${certificate.standard.replaceAll(":", "-")}.pdf`}
-            aria-label={`Descargar certificado ${certificate.standard}`}
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5" />
-            </svg>
-            Descargar certificado
-          </a>
-        </footer>
       </div>
     </dialog>,
     document.body,

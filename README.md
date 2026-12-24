@@ -60,7 +60,7 @@ Compilación de producción y comprobación visual de portada en escritorio y m�
 
 ## Certificaciones SGS
 
-La sección `/nosotros#certificaciones` muestra los tres logos oficiales y el pendón entregado, optimizado en WebP. Cada certificado abre un diálogo con PDF.js, zoom, apertura del PDF original y descarga. El visor se carga al abrir el documento y funciona sin depender de Drive ni de servicios externos.
+La sección `/nosotros#certificaciones` muestra los tres logos oficiales y el pendón entregado, optimizado en WebP. Cada certificado abre un diálogo con PDF.js, controles de zoom y un enlace para abrir el PDF original en otra pestaña. El visor se carga al abrir el documento y funciona sin depender de Drive ni de servicios externos.
 
 - ISO 9001:2015 — CL26/00000142.
 - ISO 14001:2015 — CL26/00000170.

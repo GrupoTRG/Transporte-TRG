@@ -20,7 +20,8 @@ export default function Certifications() {
           <div>
             <p className="certifications-eyebrow">CERTIFICACIONES SGS</p>
             <h2 id="certifications-title">
-              Sistema de Gestión Integrado <strong>certificado.</strong>
+              Primera empresa de transporte 100% portuario en Chile en obtener
+              la <strong>certificación Trinorma.</strong>
             </h2>
           </div>
           <p className="certifications-intro">
@@ -97,7 +98,7 @@ export default function Certifications() {
   );
 }
 
-export function DocumentIcon({ download = false }) {
+function DocumentIcon() {
   return (
     <svg
       width="18"
@@ -110,17 +111,8 @@ export function DocumentIcon({ download = false }) {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      {download ? (
-        <>
-          <path d="M12 3v12m-5-5 5 5 5-5" />
-          <path d="M5 16v5h14v-5" />
-        </>
-      ) : (
-        <>
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-          <path d="M14 2v6h6M8 13h8m-8 4h6" />
-        </>
-      )}
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+      <path d="M14 2v6h6M8 13h8m-8 4h6" />
     </svg>
   );
 }

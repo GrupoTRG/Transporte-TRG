@@ -23,7 +23,7 @@ export default function CertificatePreview({ certificate }) {
       .catch(() => {
         if (active) {
           setError(
-            "No pudimos cargar la vista previa. Puedes abrir o descargar el PDF original.",
+            "No pudimos cargar la vista previa. Puedes abrir el PDF original en otra pestaña.",
           );
           setLoading(false);
         }
@@ -72,7 +72,7 @@ export default function CertificatePreview({ certificate }) {
       } catch (error) {
         if (active && error.name !== "RenderingCancelledException") {
           setError(
-            "No pudimos mostrar el documento. Puedes abrir o descargar el PDF original.",
+            "No pudimos mostrar el documento. Puedes abrir el PDF original en otra pestaña.",
           );
           setLoading(false);
         }
@@ -143,7 +143,7 @@ export default function CertificatePreview({ certificate }) {
           <canvas
             ref={canvas}
             role="img"
-            aria-label={`Certificado SGS ${certificate.standard}, ${certificate.number}, de Transportadora TRG Limitada. El documento original está disponible para abrir y descargar.`}
+            aria-label={`Certificado SGS ${certificate.standard}, ${certificate.number}, de Transportadora TRG Limitada. Puedes consultar el documento original en «Abrir PDF».`}
           />
         </div>
       </div>
